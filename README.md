@@ -2,7 +2,11 @@
 
 **Claude Code skill** for auditing any GitHub repository across 10 security layers before installing it.
 
-Built by [Coceano](https://github.com/coceanohub) — open source, MIT license.
+Built by [Coceano](https://github.com/coceano) — open source, MIT license.
+
+---
+
+> 🇪🇸 [Versión en español más abajo](#español)
 
 ---
 
@@ -21,7 +25,7 @@ This skill runs a structured 10-layer security audit and returns a clear verdict
 ```bash
 mkdir -p ~/.claude/skills/repo-security-audit
 curl -o ~/.claude/skills/repo-security-audit/SKILL.md \
-  https://raw.githubusercontent.com/coceanohub/repo-security-audit/main/SKILL.md
+  https://raw.githubusercontent.com/coceano/repo-security-audit/main/SKILL.md
 ```
 
 **Requirements:** `gh` CLI authenticated (`gh auth login`).
@@ -134,3 +138,107 @@ The skill is intentionally a single `SKILL.md` file — no runtime dependencies,
 MIT — free for personal and commercial use. See [LICENSE](LICENSE).
 
 Built by [Coceano](https://www.skool.com/coceano-growth-hub-9048) · [@coceanohub](https://instagram.com/coceanohub)
+
+---
+---
+
+<a name="español"></a>
+
+# repo-security-audit
+
+**Skill para Claude Code** que audita cualquier repositorio de GitHub en 10 capas de seguridad antes de instalarlo.
+
+Creado por [Coceano](https://github.com/coceano) — código abierto, licencia MIT.
+
+---
+
+## El problema
+
+Las estrellas en GitHub se pueden comprar. Los forks se pueden inflar. Tu influencer favorito no audita el código antes de recomendarlo. Y el malware como `ruvnet/ruflo` (`Trojan:JS/CryoStealz.AE!MTB`) parece legítimo hasta que lo revisas.
+
+Ataques reales en 2025–2026 — Axios, Chalk, Debug, el gusano Shai-Hulud — vinieron de cuentas de mantenedores comprometidas y dependencias fantasma añadidas después de meses de uso legítimo. Un grep estático del repo principal no mostraba nada.
+
+Esta skill ejecuta una auditoría estructurada en 10 capas y devuelve un veredicto claro: **SIN HALLAZGOS**, **CONDICIONAL** o **RECHAZADO** — con hallazgos específicos, referencias de archivos y el razonamiento detrás de cada decisión.
+
+---
+
+## Instalación
+
+```bash
+mkdir -p ~/.claude/skills/repo-security-audit
+curl -o ~/.claude/skills/repo-security-audit/SKILL.md \
+  https://raw.githubusercontent.com/coceano/repo-security-audit/main/SKILL.md
+```
+
+**Requisito:** `gh` CLI autenticado (`gh auth login`).
+
+---
+
+## Uso
+
+```
+/repo-security-audit https://github.com/owner/repo
+/repo-security-audit owner/repo
+```
+
+---
+
+## Las 10 capas
+
+| # | Capa | Qué detecta |
+|---|---|---|
+| 1 | Metadata y Reputación | Inflación de estrellas por bots (no viralidad legítima), repos abandonados, OpenSSF Scorecard, MFA de la organización |
+| 2 | Licencia | Archivo LICENSE ausente, cláusulas virales GPL, conflictos de licencia en dependencias transitivas vía API de deps.dev |
+| 3 | CI/CD + Provenance SLSA | Actions sin pinar, `pull_request_target`, publicación automática sin gates, verificación de attestations de artefactos |
+| 4 | Dependencias y CVEs | Árbol transitivo completo vía OSV-Scanner + API de deps.dev, riesgo de dependency confusion |
+| 5 | Secretos e Historial | Credenciales hardcodeadas en el código actual Y en todo el historial de git (los secretos borrados siguen ahí) |
+| 6 | Patrones SAST | Shell injection, path traversal, deserialización insegura, eval sobre input dinámico, payloads ofuscados |
+| 7 | Endpoints de Red | URLs externas no documentadas, construcción dinámica de URLs, credenciales embebidas en requests |
+| 8 | Hooks de Auto-ejecución | npm postinstall/preinstall, Python setup.py, hooks de Claude Code, extensiones de VSCode |
+| 9 | Provenance y SBOM | Verificación de artefactos con cosign/Sigstore, generación de SBOM y escaneo de vulnerabilidades con Syft + OSV |
+| 10 | Análisis Behavioral | Escaneo behavioral con Socket.dev — detecta payloads ofuscados, phantom deps, exfiltración en runtime |
+
+---
+
+## Herramientas opcionales (cada una mejora capas específicas)
+
+| Herramienta | Instalación | Mejora |
+|---|---|---|
+| [OSV-Scanner](https://github.com/google/osv-scanner) | `brew install osv-scanner` / `go install` | Capa 4 — CVEs transitivos en todos los ecosistemas |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | `brew install gitleaks` / `choco install gitleaks` | Capa 5 — 150+ patrones de secretos |
+| [Semgrep](https://semgrep.dev) | `pip install semgrep` | Capa 6 — SAST + ruleset supply-chain |
+| [Syft](https://github.com/anchore/syft) | `brew install syft` | Capa 9 — generación de SBOM |
+| [cosign](https://github.com/sigstore/cosign) | `brew install cosign` | Capa 9 — verificación de firma de artefactos |
+| [Socket CLI](https://docs.socket.dev/docs/socket-cli) | `npm install -g @socketsecurity/cli` | Capa 10 — análisis behavioral |
+| [pip-audit](https://github.com/pypa/pip-audit) | `pip install pip-audit` | Capa 4 — CVEs Python (fallback) |
+
+La skill ejecuta las 10 capas siempre — las herramientas no disponibles se documentan en el veredicto con el gap de cobertura correspondiente.
+
+---
+
+## Lo que ninguna auditoría puede garantizar
+
+Incluso con las 10 capas:
+
+- **Vulnerabilidades zero-day** — CVEs desconocidos aún no catalogados
+- **Lógica time-bomb** — código dormido que se activa en una fecha futura (patrón xz-utils: 2 años dormido)
+- **Compromiso del mantenedor post-instalación** — una actualización futura desde una cuenta comprometida después de que ya instalaste
+- **Actualización maliciosa de dependencia transitiva** — una dep-de-una-dep se compromete después de la instalación
+
+Para protección continua: activa alertas de Dependabot, pina versiones en lockfiles, y monitorea Socket.dev o Snyk para alertas en tiempo real de paquetes comprometidos.
+
+---
+
+## Contribuciones
+
+Issues y PRs bienvenidos. Ver [CONTRIBUTING.md](docs/CONTRIBUTING.md).
+
+La skill es intencionalmente un solo archivo `SKILL.md` — sin dependencias en runtime, sin scripts de instalación, sin llamadas de red desde la skill misma. Los aportes más valiosos son nuevos patrones de detección, cobertura de ecosistemas adicionales y reducción de falsos positivos.
+
+---
+
+## Licencia
+
+MIT — libre para uso personal y comercial. Ver [LICENSE](LICENSE).
+
+Creado por [Coceano](https://www.skool.com/coceano-growth-hub-9048) · [@coceanohub](https://instagram.com/coceanohub)
