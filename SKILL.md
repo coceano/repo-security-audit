@@ -458,7 +458,7 @@ REPO SECURITY AUDIT — github.com/OWNER/REPO
 Audited: YYYY-MM-DD | Skill version: 2.0.0
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-VEREDICTO: [✅ SIN HALLAZGOS | ⚠️ CONDICIONAL | ❌ RECHAZADO]
+VEREDICTO: [✅ APPROVED | ⚠️ CONDITIONAL | ❌ REJECTED]
 
 Layer 1  — Metadata & Reputation       [✅|⚠️|❌]  finding
 Layer 2  — License                     [✅|⚠️|❌]  finding
@@ -475,7 +475,7 @@ Layer 10 — Behavioral Analysis         [✅|⚠️|❌]  finding
 HALLAZGOS CRÍTICOS:
 - [file:line — specific description] or "Ninguno"
 
-RIESGO RESIDUAL ACEPTADO (CONDICIONAL only):
+RIESGO RESIDUAL ACEPTADO (CONDITIONAL only):
 - [conscious decision the user must make before installing]
 
 HERRAMIENTAS NO DISPONIBLES:
@@ -485,7 +485,7 @@ HERRAMIENTAS NO DISPONIBLES:
 RECOMENDACIÓN:
 [One paragraph: install / install with conditions / do not install + specific reason]
 
-NOTA: "Sin hallazgos" ≠ "100% seguro". Este audit cubre amenazas conocidas y
+NOTA: "APPROVED" ≠ "100% safe". Este audit cubre amenazas conocidas y
 patrones detectables mediante análisis estático y behavioral. Zero-days, lógica
 de time-bomb, y cuentas comprometidas post-instalación quedan fuera del alcance
 de cualquier análisis previo a la instalación.
@@ -493,11 +493,11 @@ de cualquier análisis previo a la instalación.
 ```
 
 **Verdict rules:**
-- ✅ SIN HALLAZGOS: all 10 layers pass with no critical findings across available tools
-- ⚠️ CONDICIONAL: warnings exist but no confirmed malicious code — user must explicitly accept documented residual risks
-- ❌ RECHAZADO: confirmed malicious code, credential stealer, incompatible license, or critical CVE with no available fix
+- ✅ APPROVED: all 10 layers pass with no critical findings across available tools
+- ⚠️ CONDITIONAL: warnings exist but no confirmed malicious code — user must explicitly accept documented residual risks
+- ❌ REJECTED: confirmed malicious code, credential stealer, incompatible license, or critical CVE with no available fix
 
-**Important:** ✅ SIN HALLAZGOS means no known threats were found with the tools and techniques available — not that the repo is guaranteed safe. Always state this in the verdict.
+**Important:** ✅ APPROVED means no known threats were found with the tools and techniques available — not that the repo is guaranteed safe. Always state this in the verdict.
 
 ---
 
@@ -523,5 +523,5 @@ Recommended continuous monitoring:
 - When a tool is unavailable, note it explicitly in "HERRAMIENTAS NO DISPONIBLES" — never silently skip.
 - Cite specific file paths and line numbers for every finding.
 - Distinguish "confirmed malware" from "requires conscious decision" — both matter, but differently.
-- Always include the "Sin hallazgos ≠ 100% seguro" disclaimer in the verdict.
+- Always include the "APPROVED ≠ 100% safe" disclaimer in the verdict.
 - If the repo has already been audited in this session or in `resources/skills-inventory.md`, use that as context but re-verify current state — a repo can change between audits.

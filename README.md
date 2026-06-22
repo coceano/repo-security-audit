@@ -16,7 +16,7 @@ Stars on GitHub can be purchased. Forks can be inflated. Your favorite influence
 
 Real attacks in 2025–2026 — Axios, Chalk, Debug, Shai-Hulud worm — came from hijacked maintainer accounts and phantom dependencies added after months of legitimate use. Static grep of the main repo showed nothing.
 
-This skill runs a structured 10-layer security audit and returns a clear verdict: **SIN HALLAZGOS**, **CONDICIONAL**, or **RECHAZADO** — with specific findings, file references, and the reasoning behind each decision.
+This skill runs a structured 10-layer security audit and returns a clear verdict: **✅ APPROVED**, **⚠️ CONDITIONAL**, or **❌ REJECTED** — with specific findings, file references, and the reasoning behind each decision.
 
 ---
 
@@ -66,14 +66,14 @@ REPO SECURITY AUDIT — github.com/owner/repo
 Audited: 2026-06-19 | Skill version: 2.0.0
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-VEREDICTO: ⚠️ CONDICIONAL
+VEREDICTO: ⚠️ CONDITIONAL
 
 Layer 1  — Metadata & Reputation       ✅  Stars proporcionales a issues y PRs, org con MFA
 Layer 2  — License                     ✅  MIT en LICENSE file, deps.dev: sin conflictos transitivos
 Layer 3  — CI/CD + SLSA Provenance     ⚠️  workflow publica a npm sin pinned action version
 Layer 4  — Dependencies & CVEs (OSV)   ✅  osv-scanner: 0 vulnerabilidades en árbol transitivo
 Layer 5  — Secrets & History           ✅  Gitleaks clean, historial de git revisado
-Layer 6  — SAST Patterns               ✅  Semgrep auto: sin hallazgos ERROR/WARNING
+Layer 6  — SAST Patterns               ✅  Semgrep auto: no ERROR/WARNING findings
 Layer 7  — Network Endpoints           ⚠️  Llama a api.externa.com — no documentado en README
 Layer 8  — Auto-execution Hooks        ✅  No postinstall scripts, hooks stdlib puro sin red
 Layer 9  — Provenance & SBOM           ⚠️  Sin SLSA attestations en releases — no verificable
@@ -88,7 +88,7 @@ RECOMENDACIÓN:
 Instalar con condiciones. Pinar la versión del action en CI/CD antes del merge,
 confirmar el endpoint externo, y activar Dependabot para monitoreo post-instalación.
 
-NOTA: "Sin hallazgos" ≠ "100% seguro". Este audit cubre amenazas conocidas y
+NOTA: "APPROVED" ≠ "100% safe". Este audit cubre amenazas conocidas y
 patrones detectables. Zero-days, time-bomb logic, y cuentas comprometidas
 post-instalación quedan fuera del alcance de cualquier análisis previo.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -158,7 +158,7 @@ Las estrellas en GitHub se pueden comprar. Los forks se pueden inflar. Tu influe
 
 Ataques reales en 2025–2026 — Axios, Chalk, Debug, el gusano Shai-Hulud — vinieron de cuentas de mantenedores comprometidas y dependencias fantasma añadidas después de meses de uso legítimo. Un grep estático del repo principal no mostraba nada.
 
-Esta skill ejecuta una auditoría estructurada en 10 capas y devuelve un veredicto claro: **SIN HALLAZGOS**, **CONDICIONAL** o **RECHAZADO** — con hallazgos específicos, referencias de archivos y el razonamiento detrás de cada decisión.
+Esta skill ejecuta una auditoría estructurada en 10 capas y devuelve un veredicto claro: **✅ APPROVED**, **⚠️ CONDITIONAL** o **❌ REJECTED** — con hallazgos específicos, referencias de archivos y el razonamiento detrás de cada decisión.
 
 ---
 
