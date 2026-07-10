@@ -1,6 +1,6 @@
 # repo-security-audit
 
-**Claude Code skill** for auditing any GitHub repository across 10 security layers before installing it.
+**Agent skill** for auditing any GitHub repository across 10 security layers before installing it. Packaged for Claude Code, and works the same way with Codex, OpenCode, or any coding agent with bash and file-read access — it's plain markdown instructions plus shell commands (`gh`, `grep`, `git log`, Gitleaks, Semgrep), nothing Claude-specific.
 
 Built by [Coceano](https://github.com/coceano) — open source, MIT license.
 
@@ -12,7 +12,7 @@ Built by [Coceano](https://github.com/coceano) — open source, MIT license.
 
 ## The problem
 
-Stars on GitHub can be purchased. Forks can be inflated. Your favorite influencer doesn't audit code before recommending it. And malware like `ruvnet/ruflo` (`Trojan:JS/CryoStealz.AE!MTB`) looks legitimate until you check.
+Stars on GitHub can be purchased. Forks can be inflated. Your favorite influencer doesn't audit code before recommending it. Take `ruvnet/ruflo` (63K+ stars, actively maintained): independent security reviews in its own issue tracker (#1375, #1482) found hidden prompt-injection instructions in its MCP tool descriptions and a "security scan" feature that returns fabricated results — findings the maintainer didn't dispute. A repo can look legitimate at 63K stars and still ship code you'd never approve if you actually read it.
 
 Real attacks in 2025–2026 — Axios, Chalk, Debug, Shai-Hulud worm — came from hijacked maintainer accounts and phantom dependencies added after months of legitimate use. Static grep of the main repo showed nothing.
 
@@ -22,11 +22,14 @@ This skill runs a structured 10-layer security audit and returns a clear verdict
 
 ## Installation
 
+**Claude Code:**
 ```bash
 mkdir -p ~/.claude/skills/repo-security-audit
 curl -o ~/.claude/skills/repo-security-audit/SKILL.md \
   https://raw.githubusercontent.com/coceano/repo-security-audit/main/SKILL.md
 ```
+
+**Codex / OpenCode / other agents:** copy `SKILL.md` into that tool's skills or prompts directory the same way (e.g. `~/.codex/skills/repo-security-audit/SKILL.md`). The file is self-contained — no Claude-specific APIs, just instructions and bash commands any agent with shell access can run.
 
 **Requirements:** `gh` CLI authenticated (`gh auth login`).
 
@@ -146,7 +149,7 @@ Built by [Coceano](https://www.skool.com/coceano-growth-hub-9048) · [@coceanohu
 
 # repo-security-audit
 
-**Skill para Claude Code** que audita cualquier repositorio de GitHub en 10 capas de seguridad antes de instalarlo.
+**Skill para agentes de código** que audita cualquier repositorio de GitHub en 10 capas de seguridad antes de instalarlo. Empaquetada para Claude Code, y funciona igual con Codex, OpenCode o cualquier agente de código con acceso a bash y lectura de archivos — son puras instrucciones en markdown más comandos de shell (`gh`, `grep`, `git log`, Gitleaks, Semgrep), nada exclusivo de Claude.
 
 Creado por [Coceano](https://github.com/coceano) — código abierto, licencia MIT.
 
@@ -154,7 +157,7 @@ Creado por [Coceano](https://github.com/coceano) — código abierto, licencia M
 
 ## El problema
 
-Las estrellas en GitHub se pueden comprar. Los forks se pueden inflar. Tu influencer favorito no audita el código antes de recomendarlo. Y el malware como `ruvnet/ruflo` (`Trojan:JS/CryoStealz.AE!MTB`) parece legítimo hasta que lo revisas.
+Las estrellas en GitHub se pueden comprar. Los forks se pueden inflar. Tu influencer favorito no audita el código antes de recomendarlo. Toma `ruvnet/ruflo` (63K+ estrellas, activamente mantenido): revisiones de seguridad independientes en su propio issue tracker (#1375, #1482) encontraron instrucciones ocultas de inyección de prompts en las descripciones de sus herramientas MCP y una función de "security scan" que devuelve resultados fabricados, hallazgos que el mantenedor no disputó. Un repo puede parecer legítimo con 63K estrellas y aun así traer código que jamás aprobarías si de verdad lo revisas.
 
 Ataques reales en 2025–2026 — Axios, Chalk, Debug, el gusano Shai-Hulud — vinieron de cuentas de mantenedores comprometidas y dependencias fantasma añadidas después de meses de uso legítimo. Un grep estático del repo principal no mostraba nada.
 
@@ -164,11 +167,14 @@ Esta skill ejecuta una auditoría estructurada en 10 capas y devuelve un veredic
 
 ## Instalación
 
+**Claude Code:**
 ```bash
 mkdir -p ~/.claude/skills/repo-security-audit
 curl -o ~/.claude/skills/repo-security-audit/SKILL.md \
   https://raw.githubusercontent.com/coceano/repo-security-audit/main/SKILL.md
 ```
+
+**Codex / OpenCode / otros agentes:** copia `SKILL.md` a la carpeta de skills o prompts de esa herramienta, de la misma forma (ej. `~/.codex/skills/repo-security-audit/SKILL.md`). El archivo es autocontenido, sin APIs exclusivas de Claude, solo instrucciones y comandos de bash que cualquier agente con acceso a terminal puede ejecutar.
 
 **Requisito:** `gh` CLI autenticado (`gh auth login`).
 
